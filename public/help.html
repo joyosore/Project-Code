@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        .icon-container {
+            text-align: center;
+            margin: 20px;
+            cursor: pointer;
+        }
+        .icon-container img {
+            width: 100px; /* Adjust icon size */
+            height: 100px; /* Adjust icon size */
+        }
+        .selected {
+            background-color: #d3d3d3; /* Change this to your desired color */
+        }
+        .answer {
+            padding-left: 15px; /* Adjust the value as needed */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid" id="navigation-bar">
+            <a class="navbar-brand" href="./index.html">
+                <img src="https://static.vecteezy.com/system/resources/previews/026/822/777/original/incognito-icon-unknown-illustration-sign-nameless-symbol-or-logo-vector.jpg" width="30" height="24" class="d-inline-block align-text-top"/>
+                <span class="">Mask My Response</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="./help.html">Help</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center ms-auto">
+                    <span id="user-name" class="me-2"></span>
+                    <div class="nav-item dropdown me-2" id="account-menu">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="./account-management.html" id="manage-account">Manage Account</a></li>
+                            <li><a class="dropdown-item" href="./form-management.html" id="manage-forms">Manage Forms</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" id="logout">Log out</a></li>
+                        </ul>
+                    </div>
+                    <a href="./createaccount.html"><button class="btn btn-dark rounded-pill px-3" type="button" id="create-account">Sign up</button></a>
+                    <a href="./login.html"><button class="btn btn-light rounded-pill px-3" type="button" id="login">Login</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Help Center</h1>
+        <hr>
+        <div class="row justify-content-center">
+            <div class="col-md-3 icon-container" data-bs-toggle="modal" data-bs-target="#modal1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                  </svg>
+                <h5>My Account</h5>
+            </div>
+            <div class="col-md-3 icon-container" data-bs-toggle="modal" data-bs-target="#modal2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" fill="currentColor" class="bi bi-ui-checks" viewBox="0 0 16 16">
+                    <path d="M7 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zM2 1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 8a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zm.854-3.646a.5.5 0 0 1-.708 0l-1-1a.5.5 0 1 1 .708-.708l.646.647 1.646-1.647a.5.5 0 1 1 .708.708zm0 8a.5.5 0 0 1-.708 0l-1-1a.5.5 0 0 1 .708-.708l.646.647 1.646-1.647a.5.5 0 0 1 .708.708zM7 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zm0-5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 8a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/>
+                  </svg>
+                <h5>Forms</h5>
+            </div>
+            <div class="col-md-3 icon-container" data-bs-toggle="modal" data-bs-target="#modal3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" fill="currentColor" class="bi bi-shield-fill-check" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m2.146 5.146a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793z"/>
+                  </svg>
+                <h5>Privacy Concerns</h5>
+            </div>
+        </div>
+    </div>
+    
+<!-- Modals -->
+<div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal1Label">Account Questions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex">
+                <div class="col-md-4 border-end">
+                    <h6>Questions</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item question" data-target="generalAnswer1">How do I create an account?</li>
+                        <li class="list-group-item question" data-target="generalAnswer2">How can I change my account's email, password or display name?</li>
+                        <li class="list-group-item question" data-target="generalAnswer3">How do I delete my account?</li>
+                        <li class="list-group-item question" data-target="generalAnswer4">What do I do if I forget my password?</li>
+                    </ul>
+                </div>
+                <div class="col-md-8">
+                    <div id="generalAnswer1" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>To create an account, click on the "Sign Up" button in the top right corner of the website and fill out the required information.
+                            <img src="../images/sign-up-button.png" width="500"/>
+                        </p>
+                    </div>
+                    <div id="generalAnswer2" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>You are able to change your account details from the account management page which is avaliable in the top right corner once you are logged in by clicking on the profile icon.
+                            <img src="../images/manage-account-button.png" width ="300" height="250"/>
+                        </p>
+                    </div>
+                    <div id="generalAnswer3" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>You are able to delete your account from the account management page which is avaliable in the top right once you are logged in by clicking on the profile icon.
+                            From the account management page you can then click the delete account option.
+                        </p>
+                        <img src="../images/delete-account-button.png" width="500" height="125"/>
+                        <p><strong>*Please note once your account is deleted it CANNOT be recovered.*</strong></p>
+                    </div>
+                    <div id="generalAnswer4" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>You can reset your password from the login page by pressing on the 'Forgot password' link. You will then be prompted to enter your email address and a password reset link will be sent to you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal2Label">Forms</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex">
+                <div class="col-md-4 border-end">
+                    <h6>Questions</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item question" data-target="formAnswer1">How do I create a new form?</li>
+                        <li class="list-group-item question" data-target="formAnswer2">Can I customise my form?</li>
+                        <li class="list-group-item question" data-target="formAnswer3">Can I add different question types for my form?</li>
+                        <li class="list-group-item question" data-target="formAnswer4">How do I share my form?</li>
+                        <li class="list-group-item question" data-target="formAnswer5">Where can I view my form responses?</li>
+                        <li class="list-group-item question" data-target="formAnswer6">I have a form code, how can I respond to the form?</li>
+
+                    </ul>
+                </div>
+                <div class="col-md-8">
+                    <div id="formAnswer1" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>To create a new form, navigate to the "Create Forms" <img src="../images/create-forms-button.png" height="100"/> button on the form management page which can be accessed once you are logged in from the profile icon in the top right corner. Then fill out the required fields.</p>
+                        <img src="../images/manage-forms-button.png" width="300" height="300"/>
+                    </div>
+                    <div id="formAnswer2" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>Yes, you can customize your form by selecting different themes, colors, and fonts. You can select the 'custom' form style option on the form creation page which will allow you to further customise your form.</p>
+                    </div>
+                    <div id="formAnswer3" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>No, you are currently unable to implement different question types for your form. The form description input should be used to detail any questions for responses to follow and guide the user's answer.</p>
+                    </div>
+                    <div id="formAnswer4" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>You can share your form by sharing the code of your form with your respondents, which can be viewed from the form management page.</p>
+                    </div>
+                    <div id="formAnswer5" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>You view your form responses on the inbox of the email address you specified to be the 'recipient email' during form creation. You can check which email form responses are being forwarded to on the form management page.</p>
+                    </div>
+                    <div id="formAnswer6" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>You can input the form code in the input box displayed on the home page. Once you have entered the code, press 'submit' and you will be redirected to the form.</p>
+                        <img src="../images/input-box.png" width="500" height="200"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal3Label">Privacy Concerns</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex">
+                <div class="col-md-4 border-end">
+                    <h6>Questions</h6>
+                    <ul class="list-group">
+                        <li class="list-group-item question" data-target="privacyAnswer1">Are form responses really anonymous?</li>
+                        <li class="list-group-item question" data-target="privacyAnswer2">How do I prevent random people from responding to my form?</li>
+                        <li class="list-group-item question" data-target="privacyAnswer3">Are my responses shared with third-party services?</li>
+                    </ul>
+                </div>
+                <div class="col-md-8">
+                    <div id="privacyAnswer1" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>Your form responses are completely anonymous. The only information we take is your response and we use our own email systemm to forward your response to the organiser of the form.</p>
+                    </div>
+                    <div id="privacyAnswer2" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>Keep your form code confidential! Only share the form code with intended respondents to prevent the chance of unauthorised people responding to your forms.</p>
+                    </div>
+                    <div id="privacyAnswer3" class="answer" style="display: none;">
+                        <h6>Answer:</h6>
+                        <p>No, we do not share any of your responses with third-party services. You response is only forwarded to the form organiser. After your form is forwarded we have no access to your response anymore.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Frequently Asked Questions</h3>
+    <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq4">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq4Content" aria-expanded="true" aria-controls="faq4Content">
+                    I have a form code, how can I respond to the form?
+                </button>
+            </h2>
+            <div id="faq4Content" class="accordion-collapse collapse show" aria-labelledby="faq4" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    You can input the form code in the input box displayed on the home page. Once you have entered the code, press 'submit' and you will be redirected to the form.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2Content" aria-expanded="false" aria-controls="faq2Content">
+                    How do I customise my forms?
+                </button>
+            </h2>
+            <div id="faq2Content" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    You can select the 'custom' form style option on the form creation page which will allow you to further customise features of your form such as font, background colour, border etc.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3Content" aria-expanded="false" aria-controls="faq3Content">
+                    What do I do if I forget my password?
+                </button>
+            </h2>
+            <div id="faq3Content" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    You can reset your password from the login page by pressing on the 'Forgot password' link. You will then be prompted to enter your email address and a password reset link will be sent to you.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5Content" aria-expanded="false" aria-controls="faq5Content">
+                    Are my responses really anonymous?
+                </button>
+            </h2>
+            <div id="faq5Content" class="accordion-collapse collapse" aria-labelledby="faq5" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Your form responses are completely anonymous. The only information we take is your response and we use our own email system to forward your response to the organiser of the form.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="./help.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

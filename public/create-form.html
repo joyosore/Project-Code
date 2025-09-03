@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a form</title>
+    <link rel="stylesheet" href="create-form.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;700&family=Raleway:wght@400;700&family=Merriweather:wght@400;700&family=Nunito:wght@400;700&family=Source+Sans+Pro:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid" id="navigation-bar">
+            <a class="navbar-brand" href="#">
+                <img src="https://static.vecteezy.com/system/resources/previews/026/822/777/original/incognito-icon-unknown-illustration-sign-nameless-symbol-or-logo-vector.jpg" width="30" height="24" class="d-inline-block align-text-top"/>
+                <span class="">Mask My Response</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="./help.html">Help</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center ms-auto">
+                    <span id="user-name" class="me-2"></span>
+                    <div class="nav-item dropdown me-2" id="account-menu">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="./account-management.html" id="manage-account">Manage Account</a></li>
+                            <li><a class="dropdown-item" href="./form-management.html" id="manage-forms">Manage Forms</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" id="logout">Log out</a></li>
+                        </ul>
+                    </div>
+                    <a href="./createaccount.html"><button class="btn btn-dark rounded-pill px-3" type="button" id="create-account">Sign up</button></a>
+                    <a href="./login.html"><button class="btn btn-light rounded-pill px-3" type="button" id="login">Login</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Create a Form</h1>
+        <a href="./form-management.html" class="btn btn-secondary mb-3">Return to Form Management</a>
+        <hr>
+        <form>
+            <div class="mb-3">
+                <label for="form-title" class="form-label">Form Title:</label>
+                <input type="text" id="form-title" name="form-title" class="form-control" placeholder="e.g. Lunch Feedback Form" required>
+                <span id="form-title-error" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label for="form-desc" class="form-label">Form Description:</label>
+                <textarea id="form-desc" name="form-desc" class="form-control" required rows="4" placeholder="This description should provide context, instructions, or questions to guide the user's responses."></textarea>
+                <span id="form-desc-error" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label for="char-limit" class="form-label">Character Limit:</label>
+                <select id="char-limit" name="char-limit" class="form-select" style="width: 200px;" required>
+                    <option value="" disabled selected>Select a character limit</option>
+                    <option value="none" selected>None (No limit)</option>
+                    <option value="100">100 characters</option>
+                    <option value="250">250 characters</option>
+                    <option value="500">500 characters</option>
+                    <option value="1000">1000 characters</option>
+                    <option value="custom">Custom</option>
+                </select>
+                <div id="custom-char-limit" class="mt-2" style="display: none;">
+                    <label for="custom-limit" class="form-label">Specify a character limit:</label>
+                    <input type="number" id="custom-limit" name="custom-limit" class="form-control" min="1">
+                </div>
+            </div>
+            <p>Choose your form style:</p>
+            <div class="mb-3">
+                <input type="radio" id="default" name="form-style" value="default" checked>
+                <label for="default">Default</label>
+                <br>
+                <input type="radio" id="custom" name="form-style" value="custom">
+                <label for="custom">Custom</label>
+                <div id="customisation-settings" style="display: none;">
+                    <div class="mb-3">
+                        <label for="bg-color-options" class="form-label">Choose a background colour:</label>
+                        <select id="bg-color-options" name="bg-color-options" class="form-select" style="width: 200px;">
+                            <option value="" disabled selected>Select a colour</option>
+                            <option value="default">Default (white)</option>
+                            <option value="#000000">Black</option>
+                            <option value="#FFFFFF">White</option>
+                            <option value="#FF0000">Red</option>
+                            <option value="#008000">Green</option>
+                            <option value="#0000FF">Blue</option>
+                            <option value="#FFFF00">Yellow</option>
+                            <option value="#00FFFF">Cyan</option>
+                            <option value="#FF00FF">Magenta</option>
+                            <option value="#808080">Gray</option>
+                            <option value="#FFA500">Orange</option>
+                            <option value="#800080">Purple</option>
+                            <option value="#A52A2A">Brown</option>
+                            <option value="custom">Custom Colour</option>
+                        </select>
+                        <div id="bg-color-picker-container" class="mt-2" style="display: none;">
+                            <label for="bg-color-picker" class="form-label">Choose your custom color:</label>
+                            <div class="input-group" style="width: 50px; height: 25px;">
+                                <input type="color" id="bg-color-picker" class="form-control" value="#FF0000" aria-label="Choose a custom background color">
+                            </div>
+                            <small class="form-text text-muted">Click the color box to select a custom color for your background.</small>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="font-style-options" class="form-label">Pick a font style:</label>
+                        <select id="font-style-options" name="font-style-options" class="form-select" style="width: 200px;">
+                            <option value="" disabled selected>Select a font style</option>
+                            <option value="Roboto">Roboto</option>
+                            <option value="Open Sans">Open Sans</option>
+                            <option value="Lato">Lato</option>
+                            <option value="Montserrat">Montserrat</option>
+                            <option value="Poppins">Poppins</option>
+                            <option value="Raleway">Raleway</option>
+                            <option value="Merriweather">Merriweather</option>
+                            <option value="Nunito">Nunito</option>
+                            <option value="Source Sans Pro">Source Sans Pro</option>
+                            <option value="Playfair Display">Playfair Display</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Helvetica">Helvetica</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="font-color-options" class="form-label">Choose a font colour:</label>
+                        <select id="font-color-options" name="font-color-options" class="form-select" style="width: 200px;">
+                            <option value="" disabled selected>Select a colour</option>
+                            <option value="#000000">Black</option>
+                            <option value="#FFFFFF">White</option>
+                            <option value="#FF0000">Red</option>
+                            <option value="#008000">Green</option>
+                            <option value="#0000FF">Blue</option>
+                            <option value="#FFFF00">Yellow</option>
+                            <option value="#00FFFF">Cyan</option>
+                            <option value="#FF00FF">Magenta</option>
+                            <option value="#808080">Gray</option>
+                            <option value="#FFA500">Orange</option>
+                            <option value="#800080">Purple</option>
+                            <option value="#A52A2A">Brown</option>
+                            <option value="custom">Custom Color</option>
+                        </select>
+                        <div id="font-color-picker-container" class="mt-2" style="display: none;">
+                            <label for="font-color-picker" class="form-label">Choose your custom color:</label>
+                            <div class="input-group" style="width: 50px; height: 25px;">
+                                <input type="color" id="font-color-picker" class="form-control" value="#FF0000" aria-label="Choose a custom text color">
+                            </div>
+                            <small class="form-text text-muted">Click the color box to select a custom color for your text.</small>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="border-style-options" class="form-label">Choose a border style:</label>
+                        <select id="border-style-options" name="border-style-options" class="form-select" style="width: 200px;">
+                            <option value="" disabled selected>Select a border style</option>
+                            <option value="solid">Solid</option>
+                            <option value="dashed">Dashed</option>
+                            <option value="dotted">Dotted</option>
+                            <option value="double">Double</option>
+                            <option value="groove">Groove</option>
+                            <option value="ridge">Ridge</option>
+                            <option value="inset">Inset</option>
+                            <option value="outset">Outset</option>
+                            <option value="none">None</option>
+                            <option value="hidden">Hidden</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="border-color-options" class="form-label">Choose a border color:</label>
+                        <select id="border-color-options" name="border-color-options" class="form-select" style="width: 200px;">
+                            <option value="" disabled selected>Select a colour</option>
+                            <option value="#000000">Black</option>
+                            <option value="#FFFFFF">White</option>
+                            <option value="#FF0000">Red</option>
+                            <option value="#008000">Green</option>
+                            <option value="#0000FF">Blue</option>
+                            <option value="#FFFF00">Yellow</option>
+                            <option value="#00FFFF">Cyan</option>
+                            <option value="#FF00FF">Magenta</option>
+                            <option value="#808080">Gray</option>
+                            <option value="#FFA500">Orange</option>
+                            <option value="#800080">Purple</option>
+                            <option value="#A52A2A">Brown</option>
+                            <option value="custom">Custom Color</option>
+                        </select>
+                        <div id="border-color-picker-container" class="mt-2" style="display: none;">
+                            <label for="border-color-picker" class="form-label">Choose your custom color:</label>
+                            <div class="input-group" style="width: 50px; height: 25px;">
+                                <input type="color" id="border-color-picker" class="form-control" value="#FF0000" aria-label="Choose a custom background color">
+                            </div>
+                            <small class="form-text text-muted">Click the color box to select a custom color for your border.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="recipient-email" class="form-label">Enter the email address you would like to receive responses on:</label>
+                <div class="d-flex align-items-center">
+                    <input type="email" id="recipient-email" name="recipient-email" class="form-control me-2" style="width: 300px;" required>
+                    <button type="button" id="verify-email" class="btn btn-primary" disabled>Verify</button>
+                </div>
+                <span id="email-validation-error" class="text-danger"></span>
+                <span id="email-verification-error" class="text-danger"></span>
+                <span id="email-verification-success" class="text-success"></span>
+            </div>
+            <div id="verification-code-container" class="mb-3" style="display: none;">
+                <label for="verification-code" class="form-label">Enter the verification code sent:</label>
+                <div class="d-flex align-items-center">
+                    <input type="text" id="verification-code" name="verification-code" class="form-control me-2" style="width: 100px;" maxlength="6" required>
+                    <button type="button" id="submit-verification-code" class="btn btn-primary" disabled>Submit Code</button>
+                </div>
+                <span id="verification-error" class="text-danger"></span>
+            </div>
+            <button type="button" id="preview-form-button" class="btn btn-secondary">Preview Form</button>
+            <input type="submit" id="create-form-button" class="btn btn-success" value="Create Form" disabled>
+            <div id="internal-error" class="text-danger mt-3"></div>
+        </form>
+    </div>
+
+    <div id="modal" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Form Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="preview-modal-close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="preview-form-container" class="form-container">
+                        <h3 id="preview-form-title" class="form-title"></h3>
+                        <p id="preview-form-desc" class="form-description"></p>
+                        <label for="preview-form-response" class="form-label">Your response:</label>
+                        <textarea id="preview-form-response" name="preview-form-response" rows="4" class="form-control"></textarea>
+                        <input type="submit" id="preview-form-submit" value="Submit" disabled class="btn btn-primary mt-2">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="preview-modal-close" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./create-form.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

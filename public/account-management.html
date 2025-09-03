@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="./account-management.css" rel="stylesheet"/>
+    <style>
+        input[type="password"]::-webkit-textfield-decoration-container, 
+        input[type="password"]::-ms-reveal {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid" id="navigation-bar">
+            <a class="navbar-brand" href="#">
+                <img src="https://static.vecteezy.com/system/resources/previews/026/822/777/original/incognito-icon-unknown-illustration-sign-nameless-symbol-or-logo-vector.jpg" width="30" height="24" class="d-inline-block align-text-top"/>
+                <span class="">Mask My Response</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="./help.html">Help</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center ms-auto">
+                    <span id="user-name" class="me-2"></span>
+                    <div class="nav-item dropdown me-2" id="account-menu">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="./account-management.html" id="manage-account">Manage Account</a></li>
+                            <li><a class="dropdown-item" href="./form-management.html" id="manage-forms">Manage Forms</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" id="logout">Log out</a></li>
+                        </ul>
+                    </div>
+                    <a href="./createaccount.html"><button class="btn btn-dark rounded-pill px-3" type="button" id="create-account">Sign up</button></a>
+                    <a href="./login.html"><button class="btn btn-light rounded-pill px-3" type="button" id="login">Login</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Account Management</h1>
+        <hr>
+
+        <div class="row g-4">
+            <!-- Left Column: Change Email and Change Display Name -->
+            <div class="col-md-6">
+                <!-- Change Email Card -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Change Email</h5>
+                        <form id="change-email-form">
+                            <div class="mb-3">
+                                <label for="current-email" class="form-label">Current Email:</label>
+                                <input type="email" id="current-email" name="current-email" class="form-control" value="user@example.com" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="new-email" class="form-label">New Email:</label>
+                                <input type="email" id="new-email" name="new-email" class="form-control" placeholder="Enter your new email address." required>
+                                <span id="email-error" class="text-danger"></span>
+                            </div>
+                            <button type="submit" id="change-email-button" class="btn btn-success w-100" disabled>Change Email</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Change Display Name Card -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Change Display Name</h5>
+                        <form id="change-display-name-form">
+                            <div class="mb-3">
+                                <label for="current-display-name" class="form-label">Current Display Name:</label>
+                                <input type="text" id="current-display-name" name="current-display-name" class="form-control" value="Current Name" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="new-display-name" class="form-label">New Display Name:</label>
+                                <input type="text" id="new-display-name" name="new-display-name" class="form-control" placeholder="Enter your new display name." required>
+                                <span id="display-name-error" class="text-danger"></span>
+                            </div>
+                            <button type="submit" id="change-display-name-button" class="btn btn-success w-100" disabled>Change Display Name</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Change Password and Delete Account -->
+            <div class="col-md-6">
+                <!-- Change Password Card -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Change Password</h5>
+                        <form id="change-password-form">
+                            <div class="mb-3">
+                                <label for="current-password" class="form-label">Current Password:</label>
+                                <div class="input-group">
+                                    <input type="password" id="current-password" name="current-password" class="form-control" placeholder="Enter your current password." required>
+                                    <button type="button" id="toggle-current-password-button" class="btn btn-outline-secondary" title="Show password">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+                                            <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                                            <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <span id="current-password-error" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label for="new-password" class="form-label">New Password:</label>
+                                <div class="input-group">
+                                    <input type="password" id="new-password" name="new-password" class="form-control" placeholder="Enter your new password." required>
+                                    <button type="button" id="toggle-new-password-button" class="btn btn-outline-secondary" title="Show password">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+                                            <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                                            <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <span id="new-password-error" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label for="confirm-password" class="form-label">Confirm Password:</label>
+                                <div class="input-group">
+                                    <input type="password" id="confirm-password" name="confirm-password" class="form-control" placeholder="Re-enter your new password." required>
+                                    <button type="button" id="toggle-confirm-password-button" class="btn btn-outline-secondary" title="Show password">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+                                            <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                                            <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <span id="confirm-password-error" class="text-danger"></span>
+                            </div>
+                            <button type="submit" id="change-password-button" class="btn btn-success w-100" disabled>Change Password</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Delete Account Card -->
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Delete Account</h5>
+                        <p class="text-danger">Warning: This action is irreversible!</p>
+                        <button id="delete-account-button" class="btn btn-danger w-100">Delete Account</button>
+                        <span id="delete-account-error" class="text-danger d-block mt-2"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="info-modal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Information</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="modal-close"></button>
+            </div>
+            <div class="modal-body">
+              <p id="modal-message"></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" id="modal-confirm" class="btn btn-primary">Confirm</button>
+              <button type="button" id="modal-cancel" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="verification-code-modal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Verification</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="verification-modal-close"></button>
+            </div>
+            <div class="modal-body">
+              <label id="verification-code-label" for="verification-code" class="form-label"></label>
+              <input type="text" id="verification-code" name="verification-code" class="form-control text-center" maxlength="6" placeholder="Enter verification code" required>
+              <div id="verification-error" class="text-danger mt-2"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" id="submit-verification-code" class="btn btn-primary" disabled>Submit Code</button>
+              <span id="verification-error"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+                   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="./account-management.js"></script>
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Management</title>
+    <style>
+        input[type="password"]::-webkit-textfield-decoration-container, 
+        input[type="password"]::-ms-reveal {
+            display: none;
+        }
+    </style>
+    <link href="./account-management.css" rel="stylesheet"/>
+</head>
+<body>
+    <h1>Account Management</h1>
+    <a href="./index.html"><button>Home</button></a>
+    <a href="./form-management.html"><button>Manage forms</button></a>
+    <hr>
+
+    <form id="change-email-form">
+        <h2>Change Email</h2>
+        <label for="current-email">Current Email:</label> <br>
+        <input type="email" id="current-email" name="current-email" value="user@example.com" readonly> <br> <br>
+        <label for="new-email">New Email:</label> <br>
+        <input type="email" id="new-email" name="new-email" placeholder="Enter your new email address." required> <br> 
+        <span id="email-error"></span> <br>
+        <input type="submit" id="change-email-button" value="Change Email" disabled>
+    </form>
+    <hr>
+
+    <form id="change-password-form">
+        <h2>Change Password</h2>
+        <label for="current-password">Current Password:</label> <br>
+        <input type="password" id="current-password" name="current-password" placeholder="Enter your current password." required>
+        <button type="button" id="toggle-current-password-button">Show</button> <br>
+        <span id="current-password-error"></span> <br>
+        <label for="new-password">New Password:</label> <br>
+        <input type="password" id="new-password" name="new-password" placeholder="Enter your new password." required>
+        <button type="button" id="toggle-new-password-button">Show</button> <br>
+        <span id="new-password-error"></span> <br>
+        <label for="confirm-password">Confirm Password:</label> <br>
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your new password." required>
+        <button type="button" id="toggle-confirm-password-button">Show</button> <br>
+        <span id="confirm-password-error"></span><br>
+        <input type="submit" id="change-password-button" value="Change Password" disabled>
+    </form>
+    <hr>
+    <form id="change-display-name-form">
+        <h2>Change Display Name</h2>
+        <label for="current-display-name">Current Display Name:</label> <br>
+        <input type="text" id="current-display-name" name="current-display-name" value="Current Name" readonly> <br><br>
+        <label for="new-display-name">New Display Name:</label> <br>
+        <input type="text" id="new-display-name" name="new-display-name" placeholder="Enter your new display name." required> <br>
+        <span id="display-name-error"></span> <br>
+        <input type="submit" id="change-display-name-button" value="Change Display Name" disabled>
+    </form>
+    <hr>
+
+    <form id="delete-account-form" class="delete-account">
+        <h2>Delete Account</h2>
+        <p>Are you sure you want to delete your account? This action cannot be undone.</p>
+        <input type="submit" id="delete-account-button" value="Delete Account">
+    </form>
+    <div id="info-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="modal-close" class="close">&times;</span>
+            <p id="modal-message"></p>
+            <button id="modal-confirm">Confirm</button>
+            <button id="modal-cancel">Cancel</button>
+        </div>
+    </div>
+    <div id="verification-code-modal" class="modal"  style="display: none;">
+        <div class="modal-content">
+            <span id="verification-modal-close" class="close">&times;</span>
+            <label id="verification-code-label" for="verification-code"></label> <br>
+            <input type="text" id="verification-code" name="verification-code" maxlength="6" required>
+            <button type="button" id="submit-verification-code" disabled>Submit Code</button> <br>
+            <span id="verification-error"></span><br><br>
+        </div>
+    </div>
+<script src="./account-management.js"></script>
+</body>
+</html> -->

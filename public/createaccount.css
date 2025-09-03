@@ -1,0 +1,23 @@
+.error-message {
+    color: red; /* Red color for error messages */
+    font-size: 14px; /* Font size for readability */
+    margin-top: 5px; /* Space above the error message */
+}
+
+
+.input-group {
+    position: relative; /* Position relative to allow absolute positioning of the icon */
+}
+
+.input-group input {
+    padding-right: 40px; /* Add padding to the right to make space for the icon */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px; /* Position the icon inside the input */
+    top: 50%; /* Center the icon vertically */
+    transform: translateY(-50%); /* Adjust for vertical centering */
+    cursor: pointer; /* Change cursor to pointer on hover */
+    color: #007bff; /* Change icon color */
+}
